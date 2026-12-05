@@ -1,101 +1,101 @@
-# Prácticas de Modelos de Computación
+# Models of Computation — Lab Assignments
 
-Repositorio con las tres prácticas realizadas para la asignatura **Modelos de Computación** del curso 2026/2027.
+Repository containing the three lab assignments completed for the **Models of Computation** course (2026/2027 academic year).
 
-Las prácticas aplican conceptos de autómatas finitos, máquinas de estados con salida y análisis léxico mediante JFLAP y Flex. La memoria completa se encuentra en [`doc/Prácticas_MC_26_27.pdf`](doc/Prácticas_MC_26_27.pdf), con el código fuente LaTeX en [`doc/main.tex`](doc/main.tex).
+These assignments apply concepts of finite automata, finite-state transducers, and lexical analysis using JFLAP and Flex. The full report is available at [`doc/Prácticas_MC_26_27.pdf`](doc/Prácticas_MC_26_27.pdf), with its LaTeX source in [`doc/main.tex`](doc/main.tex).
 
-## Integrantes
+## Team Members
 
 - Diego Delgado Pérez
 - Adrián Varela Jiménez
 
-**Grupo:** C1
+**Group:** C1
 
-## Contenido
+## Contents
 
-| Carpeta | Contenido | Tecnología |
+| Folder | Description | Technology |
 |---|---|---|
-| [`P1/`](P1/) | Diseño de un AFND, conversión a AFD y minimización | JFLAP |
-| [`P2/`](P2/) | Codificación y decodificación mediante máquinas de Mealy | JFLAP |
-| [`P3/`](P3/) | Analizador léxico y generación de gráficos SVG | Flex, C y Make |
-| [`doc/`](doc/) | Memoria de las prácticas y sus recursos | LaTeX, PDF |
+| [`P1/`](P1/) | NFA design, conversion to DFA, and minimization | JFLAP |
+| [`P2/`](P2/) | Encoding and decoding using Mealy machines | JFLAP |
+| [`P3/`](P3/) | Lexical analyzer and SVG graphics generation | Flex, C, and Make |
+| [`doc/`](doc/) | Assignment report and resources | LaTeX, PDF |
 
-## Práctica 1: receptor de un protocolo de comunicaciones
+## Assignment 1: Communication Protocol Receiver
 
-La práctica consiste en diseñar el receptor de un protocolo de detección de transición de canal. El sistema procesa cadenas binarias y acepta aquellas que cumplen las reglas que se muestran a continuación.
+This assignment focuses on designing the receiver for a channel transition detection protocol. The system processes binary strings and accepts those that satisfy the rules below.
 
-El alfabeto utilizado es:
+The alphabet used is:
 
 ```text
 Σ = {0, 1}
 ```
 
-### Reglas de aceptación
+### Acceptance Rules
 
-- **Modo Eco:** la trama comienza por `0` y contiene internamente el patrón `010`.
-- **Modo Alerta:** la trama comienza por `1` y contiene internamente el patrón `101`.
-- Todas las tramas válidas deben terminar con la secuencia `011`.
+- **Echo Mode:** the frame starts with `0` and contains the internal pattern `010`.
+- **Alert Mode:** the frame starts with `1` and contains the internal pattern `101`.
+- All valid frames must end with the sequence `011`.
 
-La práctica sigue este proceso:
+The workflow follows these steps:
 
-1. Diseño del **Autómata Finito No Determinista (AFND)**.
-2. Conversión del AFND a **Autómata Finito Determinista (AFD)** mediante el algoritmo de construcción de subconjuntos.
-3. Minimización del AFD.
-4. Comprobación de que el autómata mínimo conserva el lenguaje reconocido por el modelo original.
+1. Design of the **Non-Deterministic Finite Automaton (NFA)**.
+2. Conversion of the NFA into a **Deterministic Finite Automaton (DFA)** using the subset construction algorithm.
+3. Minimization of the DFA.
+4. Verification that the minimized automaton preserves the exact language recognized by the original model.
 
-### Archivos
+### Files
 
-- [`P1/src/protocolo_canal_AFND.jff`](P1/src/protocolo_canal_AFND.jff): diseño no determinista.
-- [`P1/src/protocolo_canal_AFD.jff`](P1/src/protocolo_canal_AFD.jff): autómata determinista obtenido por conversión.
-- [`P1/src/protocolo_canal_minimo.jff`](P1/src/protocolo_canal_minimo.jff): versión minimizada del AFD.
-- [`P1/img/`](P1/img/): diagramas, capturas de pruebas y trazas de ejecución.
+- [`P1/src/protocolo_canal_AFND.jff`](P1/src/protocolo_canal_AFND.jff): non-deterministic design.
+- [`P1/src/protocolo_canal_AFD.jff`](P1/src/protocolo_canal_AFD.jff): deterministic automaton obtained via conversion.
+- [`P1/src/protocolo_canal_minimo.jff`](P1/src/protocolo_canal_minimo.jff): minimized DFA version.
+- [`P1/img/`](P1/img/): diagrams, test screenshots, and execution traces.
 
-Los archivos `.jff` pueden abrirse con JFLAP.
+The `.jff` files can be opened with JFLAP.
 
-## Práctica 2: codificador y decodificador
+## Assignment 2: Encoder and Decoder
 
-En esta práctica se implementa un sistema de codificación y decodificación mediante **Máquinas de Mealy**. El codificador utiliza tres estados como contador módulo 3:
+This assignment implements an encoding and decoding system using **Mealy Machines**. The encoder uses three states acting as a modulo-3 counter:
 
-- `q0`: modo transparente.
-- `q1`: nivel 1 de inversión.
-- `q2`: nivel 2 de inversión.
+- `q0`: transparent mode.
+- `q1`: inversion level 1.
+- `q2`: inversion level 2.
 
-El estado se modifica al procesar un `1`, mientras que un `0` mantiene el estado actual. El decodificador invierte la transformación y permite recuperar la entrada original.
+The state changes when processing a `1`, while a `0` keeps the current state. The decoder reverses the transformation and recovers the original input.
 
-Las máquinas se han probado con cadenas mixtas y ráfagas de unos y ceros.
+Both machines have been tested with mixed strings as well as bursts of ones and zeros.
 
-Ejemplos incluidos en la memoria:
+Examples included in the report:
 
-| Entrada | Codificada | Recuperada |
+| Input | Encoded | Decoded |
 |---|---|---|
 | `01010` | `01101` | `01010` |
 | `111000` | `100000` | `111000` |
 | `000111` | `000100` | `000111` |
 
-### Archivos
+### Files
 
-- [`P2/src/Codificador.jff`](P2/src/Codificador.jff): máquina de Mealy codificadora.
-- [`P2/src/Decodificador.jff`](P2/src/Decodificador.jff): máquina de Mealy decodificadora.
-- [`P2/img/`](P2/img/): autómatas y resultados de las ejecuciones múltiples.
+- [`P2/src/Codificador.jff`](P2/src/Codificador.jff): encoding Mealy machine.
+- [`P2/src/Decodificador.jff`](P2/src/Decodificador.jff): decoding Mealy machine.
+- [`P2/img/`](P2/img/): automata diagrams and multiple-run test results.
 
-## Práctica 3: analizador léxico del lenguaje de Tortuga
+## Assignment 3: Turtle Language Lexical Analyzer
 
-La tercera práctica utiliza **Flex** para reconocer los comandos de un lenguaje sencillo de dibujo y generar una imagen vectorial SVG.
+The third assignment uses **Flex** to recognize commands from a simple drawing language and generate a vector SVG image.
 
-El programa mantiene el estado de la tortuga: posición, ángulo, estado del lápiz y color. Los comandos admitidos son:
+The program tracks the turtle's state: position, heading angle, pen state, and stroke color. Supported commands are:
 
-| Comando | Ejemplo | Acción |
+| Command | Example | Action |
 |---|---|---|
-| `AVANZA` | `AVANZA 60` | Avanza una distancia determinada. |
-| `GIRA` | `GIRA 60` | Modifica el ángulo actual. |
-| `BAJA` | `BAJA` | Activa el trazado. |
-| `SUBE` | `SUBE` | Desactiva el trazado. |
-| `COLOR` | `COLOR azul` | Cambia el color del trazo. |
-| `REPITE` | `REPITE 6 [...]` | Repite una secuencia de instrucciones. |
+| `AVANZA` | `AVANZA 60` | Moves forward by a given distance. |
+| `GIRA` | `GIRA 60` | Rotates the current heading angle. |
+| `BAJA` | `BAJA` | Puts the pen down (enables drawing). |
+| `SUBE` | `SUBE` | Lifts the pen up (disables drawing). |
+| `COLOR` | `COLOR azul` | Changes the stroke color. |
+| `REPITE` | `REPITE 6 [...]` | Repeats a sequence of instructions. |
 
-Los nombres de las instrucciones no distinguen mayúsculas y minúsculas. Los anidamientos de `REPITE` no están admitidos, al ser el lenguaje regular y no reconocer estructuras anidadas arbitrariamente.
+Instruction names are case-insensitive. Nested `REPITE` loops are not supported, as the language is regular and cannot recognize arbitrarily nested structures.
 
-### Ejemplo de entrada
+### Input Example
 
 ```text
 COLOR azul
@@ -107,85 +107,85 @@ REPITE 6 [
 SUBE
 ```
 
-El resultado generado es un SVG que representa un polígono regular de seis lados.
+The output is an SVG file representing a regular six-sided polygon.
 
-### Casos de prueba
+### Test Cases
 
-- [`P3/pruebas/poligono.txt`](P3/pruebas/poligono.txt): dibuja un polígono regular.
-- [`P3/pruebas/errores.txt`](P3/pruebas/errores.txt): incluye comandos desconocidos y un bucle anidado para comprobar la gestión de errores.
+- [`P3/pruebas/poligono.txt`](P3/pruebas/poligono.txt): draws a regular polygon.
+- [`P3/pruebas/errores.txt`](P3/pruebas/errores.txt): includes unknown commands and a nested loop to verify error handling.
 
-## Requisitos
+## Requirements
 
-### Prácticas 1 y 2
+### Assignments 1 and 2
 
-- [JFLAP](https://www.jflap.org/) para abrir los archivos `.jff`, ejecutar las cadenas de prueba y visualizar las transiciones.
+- [JFLAP](https://www.jflap.org/) to open `.jff` files, run test strings, and visualize state transitions.
 
-### Práctica 3
+### Assignment 3
 
-En sistemas Linux o Windows con entorno Unix:
+On Linux or Windows with a Unix-like environment:
 
 - Flex
 - GCC
 - Make
-- Una librería matemática compatible con `-lm`
+- A math library compatible with `-lm`
 
-Instalación en sistemas basados en Debian/Ubuntu:
+Installation on Debian/Ubuntu-based systems:
 
 ```bash
 sudo apt update
 sudo apt install flex gcc make
 ```
 
-## Ejecución de la práctica 3
+## Running Assignment 3
 
-Situarse en la carpeta `P3`:
+Navigate to the `P3` directory:
 
 ```bash
 cd P3
 ```
 
-Compilar y ejecutar ambas pruebas:
+Compile and run both test cases:
 
 ```bash
 make
 ```
 
-Esto crea:
+This generates:
 
-- `src/lex.yy.c`: código C generado por Flex.
-- `bin/tortuga`: ejecutable compilado.
-- `img/poligono.svg`: salida del caso de prueba de geometría.
-- `img/errores.svg`: salida del caso de prueba de errores.
+- `src/lex.yy.c`: C source code generated by Flex.
+- `bin/tortuga`: compiled executable.
+- `img/poligono.svg`: output of the geometry test case.
+- `img/errores.svg`: output of the error-handling test case.
 
-Ejecutar el programa sobre un archivo propio:
+Run the program on a custom file:
 
 ```bash
-./bin/tortuga ruta/al/programa.txt > salida.svg
+./bin/tortuga path/to/program.txt > output.svg
 ```
 
-Ejemplo:
+Example:
 
 ```bash
 ./bin/tortuga pruebas/poligono.txt > img/poligono.svg
 ```
 
-El archivo SVG puede abrirse en un navegador web, Inkscape u otro visor compatible con SVG.
+The resulting SVG file can be opened in any web browser, Inkscape, or other SVG-compatible viewer.
 
-Eliminar todos los archivos y carpetas generados:
+Remove all generated files and directories:
 
 ```bash
 make clean
 ```
 
-## Memoria
+## Report
 
-La documentación teórica y experimental se encuentra en:
+The theoretical and experimental documentation is located in:
 
-- [`doc/Prácticas_MC_26_27.pdf`](doc/Prácticas_MC_26_27.pdf): memoria final en PDF.
-- [`doc/main.tex`](doc/main.tex): fuente LaTeX de la memoria.
-- [`doc/logoUGR.png`](doc/logoUGR.png): logotipo utilizado en la portada.
+- [`doc/Prácticas_MC_26_27.pdf`](doc/Prácticas_MC_26_27.pdf): final PDF report.
+- [`doc/main.tex`](doc/main.tex): LaTeX source of the report.
+- [`doc/logoUGR.png`](doc/logoUGR.png): logo used on the cover page.
 
-Para generar el PDF desde el código LaTeX, es necesario disponer de una distribución de LaTeX e imágenes correspondientes a las prácticas. Desde la carpeta `doc` se puede usar, por ejemplo:
+To compile the PDF from the LaTeX source, you need a LaTeX distribution and the corresponding assignment images. From the `doc` folder, run:
 
 ```bash
 cd doc
@@ -193,7 +193,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-## Estructura del repositorio
+## Repository Structure
 
 ```text
 Practicas_MC/
